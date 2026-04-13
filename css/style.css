@@ -1,0 +1,266 @@
+:root {
+    --primary: #007AFF;
+    --primary-hover: #0062cc;
+    --bg: #F5F7FA;
+    --card: #FFFFFF;
+    --text: #2C3E50;
+    --border: #E1E8ED;
+    --radius: 12px;
+}
+
+* { 
+    box-sizing: border-box; 
+    font-family: 'Inter', sans-serif; 
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container { 
+    width: 100%; 
+    max-width: 600px; 
+}
+
+header { 
+    text-align: center; 
+    margin-bottom: 30px; 
+}
+
+header h1 { 
+    margin: 0; 
+    font-weight: 600; 
+    color: var(--primary); 
+}
+
+/* Cards e Estrutura */
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.inputs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label { 
+    display: block; 
+    font-size: 0.85rem; 
+    font-weight: 600; 
+    margin-bottom: 8px; 
+    opacity: 0.8; 
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus { 
+    border-color: var(--primary); 
+}
+
+/* Feriados Extras */
+.extra-holidays { 
+    display: flex; 
+    gap: 10px; 
+}
+
+/* Botão de Calcular (Destaque) */
+.btn-primary-large {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    width: 100%;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.2);
+}
+
+.btn-primary-large:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 122, 255, 0.3);
+}
+
+.btn-primary-large:active {
+    transform: translateY(0);
+}
+
+/* Segmented Control */
+.segmented-control {
+    display: flex;
+    background: #eee;
+    padding: 4px;
+    border-radius: 10px;
+    margin-top: 5px;
+}
+
+.segmented-control input { 
+    display: none; 
+}
+
+.segmented-control label {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    background: transparent;
+    opacity: 0.7;
+}
+
+.segmented-control input:checked + label {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    opacity: 1;
+}
+
+/* Tags de Feriados */
+.tags-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.tag {
+    background: #EBF5FF;
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #cce5ff;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #ff4d4d;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Card de Resultado */
+.result-card { 
+    background: var(--primary); 
+    color: white; 
+}
+
+.result-card hr { 
+    opacity: 0.3; 
+    border: 0;
+    border-top: 1px solid white;
+    margin: 20px 0;
+}
+
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px; 
+    margin: 15px 0; 
+}
+
+.stat-item { 
+    font-size: 0.75rem; 
+    text-align: center; 
+}
+
+.stat-item strong { 
+    display: block; 
+    font-size: 1.1rem; 
+    margin-top: 4px;
+}
+
+.final-calc { 
+    text-align: center; 
+}
+
+.final-calc p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.final-calc h2 { 
+    font-size: 2.8rem; 
+    margin: 5px 0 0 0; 
+}
+
+/* Utilitários */
+.hidden { 
+    display: none; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .inputs-grid { 
+        grid-template-columns: 1fr; 
+    }
+    .stats-grid { 
+        grid-template-columns: 1fr 1fr; 
+        gap: 15px;
+    }
+}
+
+.feriados-detalhe {
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.feriados-detalhe p {
+    margin: 0 0 5px 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.feriados-detalhe ul {
+    margin: 0;
+    padding-left: 15px;
+    list-style-type: disc;
+}
+
+.feriados-detalhe li {
+    margin-bottom: 2px;
+}

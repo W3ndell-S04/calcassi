@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalCassi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CalCassi</h1>
+            <p>Planejamento de cálculo de quantitativo de atendimento</p>
+        </header>
+
+        <main>
+            <section class="card inputs-grid">
+                <div class="input-group">
+                    <label>Data de Início</label>
+                    <input type="date" id="dataInicio">
+                </div>
+                <div class="input-group">
+                    <label>Data Final</label>
+                    <input type="date" id="dataFim">
+                </div>
+                <div class="input-group">
+                    <label>Carga Horária (Total)</label>
+                    <input type="number" id="cargaHoraria" min="0" placeholder="Ex: 40">
+                </div>
+                <div class="input-group">
+                    <label>Divisor (Dias/Semana)</label>
+                    <select id="divisor">
+                        <option value="5">5 dias</option>
+                        <option value="6">6 dias</option>
+                        <option value="7">7 dias</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="card">
+                <label>Feriados Municipais/Extras</label>
+                <div class="extra-holidays">
+                    <input type="date" id="dataExtra">
+                    <button id="addExtra">Adicionar</button>
+                </div>
+                <ul id="listaExtras" class="tags-list"></ul>
+            </section>
+
+            <section class="card settings">
+                <label>Calcular resultado final sobre:</label>
+                <div class="segmented-control">
+                    <input type="radio" id="baseUteis" name="baseCalculo" value="uteis" checked>
+                    <label for="baseUteis">Dias Úteis</label>
+                    
+                    <input type="radio" id="baseTotal" name="baseCalculo" value="total">
+                    <label for="baseTotal">Total de Dias</label>
+                </div>
+            </section>
+
+            <div class="actions" style="margin-bottom: 20px;">
+                <button id="btnCalcular" class="btn-primary-large">Calcular Resultado</button>
+            </div>
+
+            <section id="resultado" class="card result-card hidden">
+                <div id="listaFeriadosEncontrados" class="feriados-detalhe"></div>
+                <h3>Resumo do Período</h3>
+                <div class="stats-grid">
+                    <div class="stat-item"><span>Total:</span> <strong id="resTotal">0</strong></div>
+                    <div class="stat-item"><span>Úteis:</span> <strong id="resUteis">0</strong></div>
+                    <div class="stat-item"><span>FDS:</span> <strong id="resFds">0</strong></div>
+                    <div class="stat-item"><span>Feriados:</span> <strong id="resFeriados">0</strong></div>
+                </div>
+                <hr>
+                <div class="final-calc">
+                    <p>Quantitativo de atendimento</p>
+                    <h2 id="valorFinal">0.00</h2>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
