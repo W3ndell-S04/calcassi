@@ -82,6 +82,40 @@ input:focus {
     border-color: var(--primary); 
 }
 
+.footer {
+    text-align: center;
+    padding: 30px 10px;
+    margin-top: 50px;
+    font-size: 0.9rem;
+    color: #555;
+    border-top: 1px solid #eee;
+}
+
+.links-contato {
+    margin-top: 10px;
+}
+
+.links-contato a {
+    font-size: 1.5rem; /* Aumenta o tamanho dos ícones */
+    color: #333;
+    margin: 0 15px; /* Espaço entre os ícones */
+    transition: transform 0.3s, color 0.3s;
+    display: inline-block;
+}
+
+/* Efeito ao passar o mouse */
+.links-contato a:hover {
+    transform: scale(1.2); /* O ícone cresce levemente */
+}
+
+.links-contato a .fa-github:hover {
+    color: #24292e;
+}
+
+.links-contato a .fa-linkedin:hover {
+    color: #0077b5;
+}
+
 /* Feriados Extras */
 .extra-holidays { 
     display: flex; 
