@@ -1,5 +1,5 @@
 const state = {
-    feriadosNacionais: [], // Agora guardará o objeto completo da API {date, name}
+    feriadosNacionais: [],
     feriadosManuais: [],
 };
 
@@ -14,7 +14,6 @@ async function carregarFeriados(ano) {
     try {
         const response = await fetch(`https://brasilapi.com.br/api/feriados/v1/${ano}`);
         const data = await response.json();
-        // Armazena o objeto completo para pegar o .name depois
         state.feriadosNacionais = data;
         console.log(`Feriados de ${ano} carregados com sucesso.`);
     } catch (e) {
@@ -24,7 +23,6 @@ async function carregarFeriados(ano) {
 
 // Lógica de Cálculo Principal
 function calcular() {
-    // Validação básica
     if (!elements.dataInicio.value || !elements.dataFim.value) {
         alert("Por favor, selecione as datas de início e fim.");
         return;
@@ -41,31 +39,37 @@ function calcular() {
         return;
     }
 
-    let contadores = { total: 0, uteis: 0, fds: 0, feriados: 0 };
-    let feriadosNoPeriodo = []; // Array para guardar os nomes que aparecerão na lista
+    let contadores = { total: 0, uteis: 0, fds: 0, feriados: 0, domingos: 0, feriadosEmDiasUteis: 0 };
+    let feriadosNoPeriodo = [];
     let dataAtual = new Date(inicio);
 
-    // Loop pelo período selecionado
     while (dataAtual <= fim) {
         const dataStr = dataAtual.toISOString().split('T')[0];
         const diaSemana = dataAtual.getDay(); // 0 = Dom, 6 = Sáb
         
-        // Verifica se a data atual consta nos feriados nacionais ou manuais
+        if (diaSemana === 0) {
+            contadores.domingos++;
+        }
+
         const feriadoNacional = state.feriadosNacionais.find(f => f.date === dataStr);
         const isFeriadoManual = state.feriadosManuais.includes(dataStr);
-
+        const isFeriado = feriadoNacional || isFeriadoManual;
         const isFds = (diaSemana === 0 || diaSemana === 6);
 
         contadores.total++;
 
-        if (feriadoNacional || isFeriadoManual) {
+        if (isFeriado) {
             contadores.feriados++;
             
-            // Define o nome que aparecerá no detalhamento
+            // Se o feriado caiu em dia de semana (segunda a sexta), conta como feriado útil
+            if (!isFds) {
+                contadores.feriadosEmDiasUteis++;
+            } else {
+                contadores.fds++;
+            }
+
             const nomeFeriado = feriadoNacional ? feriadoNacional.name : "Feriado Municipal/Extra";
             const dataFormatada = dataStr.split('-').reverse().join('/');
-            
-            // Adiciona à lista de exibição apenas se ainda não estiver lá
             feriadosNoPeriodo.push(`${dataFormatada} - ${nomeFeriado}`);
         } else if (isFds) {
             contadores.fds++;
@@ -76,13 +80,13 @@ function calcular() {
         dataAtual.setDate(dataAtual.getDate() + 1);
     }
 
-    // Atualização do painel de resumo (Números)
+    // Atualização do painel de resumo
     document.getElementById('resTotal').innerText = contadores.total;
     document.getElementById('resUteis').innerText = contadores.uteis;
     document.getElementById('resFds').innerText = contadores.fds;
     document.getElementById('resFeriados').innerText = contadores.feriados;
 
-    // Atualização da Lista Detalhada de Nomes
+    // Lista de feriados
     const listaFeriadosDiv = document.getElementById('listaFeriadosEncontrados');
     if (feriadosNoPeriodo.length > 0) {
         listaFeriadosDiv.innerHTML = `
@@ -96,19 +100,27 @@ function calcular() {
         listaFeriadosDiv.style.display = 'none';
     }
 
-    // Definição do período baseado no seletor (Úteis ou Total)
-    const periodo = baseCalculo === 'uteis' ? contadores.uteis : contadores.total;
+    // Seleção da base de dias para o cálculo
+    let periodo = 0;
+
+    if (baseCalculo === 'uteis') {
+        periodo = contadores.uteis;
+    } else if (baseCalculo === 'semDomingos') {
+        // Pega todos os dias do mês, remove os domingos e remove os feriados de segunda a sábado
+        const feriadosSegASab = contadores.feriados - (contadores.feriados - contadores.feriadosEmDiasUteis);
+        periodo = contadores.total - contadores.domingos - feriadosSegASab;
+    } else if (baseCalculo === 'total') {
+        periodo = contadores.total;
+    }
     
     // Cálculo Final
     const resultadoFinal = (carga / div) * periodo;
     document.getElementById('valorFinal').innerText = resultadoFinal.toFixed(2);
     
-    // Exibe o card de resultado
     document.getElementById('resultado').classList.remove('hidden');
 }
 
 // --- EVENTOS ---
-
 document.getElementById('btnCalcular').addEventListener('click', calcular);
 
 elements.dataInicio.addEventListener('change', () => {
